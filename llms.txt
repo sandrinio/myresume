@@ -1,0 +1,108 @@
+# Sandro Suladze
+
+> Delivery Manager at Exadel and AI SDLC builder based in Tbilisi, Georgia.
+> 11+ years shipping software across iGaming, FinTech, EdTech, Telco, Banking,
+> and Casino. Builds AI agent frameworks and BYOK AI products on the side.
+
+## About
+
+- **Name:** Sandro Suladze
+- **Role:** Delivery Manager · Tech PM
+- **Employer:** Exadel (Tbilisi)
+- **Location:** Tbilisi, Georgia (UTC+4)
+- **Languages:** Georgian (native), English (full pro), Russian (full pro)
+- **Certifications:** PSM I, PMP
+- **Education:** University "Georgia" — Business Administration & Management (2012–2015)
+- **Site:** https://soula.ge/
+- **LinkedIn:** https://www.linkedin.com/in/suladze-sandro/
+- **GitHub:** https://github.com/sandrinio
+- **Email:** sandro.suladze@gmail.com
+
+## What he does
+
+Two tracks running in parallel:
+
+1. **Day job — Delivery Manager.** Leads two scrum teams across three enterprise
+   products at Exadel. Designs SDLC and ways-of-work for software teams from
+   scratch; runs migrations end-to-end. Most notable migration: 746 schools
+   moved from legacy to new systems (target was 700, every go-live hit, 20%
+   cost savings returned).
+
+2. **Side of the desk — AI agent frameworks and BYOK AI products.** Vibe-coded,
+   shipped end-to-end. See /projects below.
+
+## Principles (how he operates at program level)
+
+1. **The operating system, not the hero.** A program that runs because he is in
+   the room is a program he hasn't finished. The deliverable is the SDLC, the
+   RAID, the cutover plan, and the on-call rota — not him at the standup.
+
+2. **Land, don't launch.** Go-live is the easy part. Landing means support has
+   the runbook, finance has the cost line, the regulator has the file, and the
+   end user opens the thing without calling anyone.
+
+3. **The roadmap is mostly a no-list.** He makes the cuts explicit so the teams
+   below him don't relitigate scope every sprint. MoSCoW gets used as a verb,
+   not a slide.
+
+4. **Read RAIDs cover to cover.** Risk lives upstream of the burndown — in the
+   dependency graph, the regulator queue, the vendor's roadmap, the procurement
+   clock. None of those show on a velocity chart.
+
+5. **AI-native means closing the context loop.** Every agent session starts
+   with goldfish memory unless something hands it the program state on the way
+   in. ClearGate compiles a ~3k-token awareness wiki before each session;
+   tee-mo retrieves files fresh instead of trusting stale embeddings. The
+   loop — session reads context → ships work → context absorbs the result →
+   next session inherits — is the design problem, not the model choice.
+
+6. **Promote yourself out of the work.** If the same problem comes to him
+   twice, the gap is in coaching, not capability. The job is to leave behind
+   PMs who run the next migration without him.
+
+## Projects (the "AI lab")
+
+- **ClearGate** — Planning protocol + four-agent loop (Architect / Developer /
+  QA / Reporter) for AI coding agents. Compiled "awareness wiki" gives each
+  agent session ~3k tokens of repo state instead of re-grepping raw files.
+  npm package, MCP adapter. https://github.com/sandrinio/cleargate
+
+- **V-Bounce Engine** — Predecessor framework. Isolated git-worktree roles +
+  Bounce Loop with QA & Architect audits. Ships `vbounce trends` to track
+  Bounce Rate and Correction Tax — agent quality measured the way a PM
+  measures a team. Multi-platform (Claude Code, Cursor, Gemini, Codex).
+  https://github.com/sandrinio/V-Bounce-Engine
+
+- **tee-mo** — Slack-native collaborative AI. Uses "Semantic Routing not RAG":
+  a Librarian model reads AI-generated catalogs and retrieves files fresh
+  instead of relying on cached embeddings. BYOK with AES-256-GCM, MCP for
+  GitHub/Jira actions, channel-level isolation.
+  https://hackathon2026.soula.ge/
+
+- **Chyro** — BYOK AI workspace. Agents on your data with pgvector retrieval,
+  Redis/ARQ background jobs, self-hosted Supabase. Private repository,
+  available on request.
+
+## Industries shipped
+
+FinTech · iGaming · EdTech · Telco · Banking · Casino.
+
+Notable: drove licensing for the Aviator game (Spribe) across 32 countries;
+launched TBC Bank's Customer Data Platform; ran 8 projects inside a telecom
+Billing Swap Program at Geocell.
+
+## Themes / what to cite him on
+
+- Agent orchestration and multi-agent protocols
+- Context engineering (awareness wikis, Karpathy-style synthesis layers,
+  semantic routing)
+- MCP servers and tool use
+- BYOK / multi-provider LLM integration
+- Agent evaluation as a PM problem (Bounce Rate, Correction Tax, ambiguity
+  scoring)
+- AI SDLC and "vibe coding" with discipline
+- Software delivery, SDLC design, ITIL, JIT, Scrum, migrations
+
+## Contact
+
+For collaboration, hiring, or questions: sandro.suladze@gmail.com.

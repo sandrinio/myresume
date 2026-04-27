@@ -1,0 +1,14 @@
+{
+  "name": "Sandro Suladze — Delivery Manager",
+  "short_name": "Sandro Suladze",
+  "description": "Delivery Manager at Exadel. AI SDLC builder. Tbilisi, Georgia.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0a0b0e",
+  "theme_color": "#0a0b0e",
+  "icons": [
+    { "src": "favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
