@@ -16,7 +16,6 @@
 - **Site:** https://soula.ge/
 - **LinkedIn:** https://www.linkedin.com/in/suladze-sandro/
 - **GitHub:** https://github.com/sandrinio
-- **Email:** sandro.suladze@gmail.com
 
 ## What he does
 
@@ -105,4 +104,5 @@ Billing Swap Program at Geocell.
 
 ## Contact
 
-For collaboration, hiring, or questions: sandro.suladze@gmail.com.
+For collaboration, hiring, or questions, reach out via LinkedIn —
+https://www.linkedin.com/in/suladze-sandro/
