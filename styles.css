@@ -32,6 +32,33 @@
   --body:    'Source Serif 4', 'Source Serif Pro', Georgia, serif;
   --mono:    'JetBrains Mono', ui-monospace, 'Menlo', monospace;
 
+  /* ---- type scale ----
+     Every display size lives here rather than in the rule that uses it.
+     Themes and the print stylesheet retune the scale by redefining these
+     variables, so nothing has to out-specify anything else. */
+  --fs-hero:          clamp(64px, 10vw, 132px);
+  --fs-contact:       clamp(52px, 8vw, 132px);
+  --fs-section:       clamp(36px, 5vw, 64px);
+  --fs-case:          clamp(32px, 4vw, 48px);
+  --fs-lede:          clamp(22px, 2.6vw, 32px);
+  --fs-curr-lede:     clamp(20px, 2.2vw, 26px);
+  --fs-practice-lede: clamp(22px, 2.4vw, 28px);
+  --fs-principle:     clamp(24px, 2.4vw, 30px);
+  --fs-role-now:      28px;
+  --fs-log-role:      22px;
+  --fs-practice-name: 26px;
+  --fs-ko:            32px;
+  --fs-pull:          22px;
+  --fs-body:          17px;
+  --fs-principle-body: 16px;
+  --fs-practice-desc: 15px;
+
+  --wt-hero:    400;
+  --wt-display: 400;
+
+  --ls-hero:    -0.025em;
+  --ls-display: -0.015em;
+
   /* ---- layout ---- */
   --maxw:    1180px;
   --pad-x:   40px;
@@ -202,9 +229,9 @@ a { color: inherit; text-decoration: none; }
 
 .section-title {
   font-family: var(--display);
-  font-size: clamp(36px, 5vw, 64px);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-size: var(--fs-section);
+  font-weight: var(--wt-display);
+  letter-spacing: var(--ls-display);
   line-height: 1;
 }
 
@@ -268,10 +295,10 @@ a { color: inherit; text-decoration: none; }
 
 .opening-name {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(64px, 10vw, 132px);
+  font-weight: var(--wt-hero);
+  font-size: var(--fs-hero);
   line-height: 0.95;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--ls-hero);
   color: var(--ink);
   margin-bottom: 18px;
 }
@@ -308,10 +335,10 @@ a { color: inherit; text-decoration: none; }
 
 .opening-lede {
   font-family: var(--display);
-  font-size: clamp(22px, 2.6vw, 32px);
+  font-size: var(--fs-lede);
   line-height: 1.32;
   color: var(--ink);
-  font-weight: 400;
+  font-weight: var(--wt-display);
   text-wrap: pretty;
 }
 
@@ -322,7 +349,7 @@ a { color: inherit; text-decoration: none; }
 
 .opening-lede + .opening-body {
   margin-top: 28px;
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--ink-2);
   max-width: 60ch;
@@ -421,7 +448,8 @@ a { color: inherit; text-decoration: none; }
 
 .curr-meta .role-now {
   font-family: var(--display);
-  font-size: 28px;
+  font-size: var(--fs-role-now);
+  font-weight: var(--wt-display);
   letter-spacing: -0.01em;
   text-transform: none;
   color: var(--ink);
@@ -430,7 +458,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .curr-body p {
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--ink-2);
   max-width: 60ch;
@@ -440,7 +468,8 @@ a { color: inherit; text-decoration: none; }
 
 .curr-body p:first-child {
   font-family: var(--display);
-  font-size: clamp(20px, 2.2vw, 26px);
+  font-size: var(--fs-curr-lede);
+  font-weight: var(--wt-display);
   line-height: 1.4;
   color: var(--ink);
   margin-bottom: 28px;
@@ -473,7 +502,8 @@ a { color: inherit; text-decoration: none; }
 .curr-outcomes .ko {
   font-family: var(--display);
   font-style: italic;
-  font-size: 32px;
+  font-size: var(--fs-ko);
+  font-weight: var(--wt-display);
   line-height: 1;
   color: var(--accent);
 }
@@ -524,10 +554,10 @@ a { color: inherit; text-decoration: none; }
 
 .case-title {
   font-family: var(--display);
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 400;
+  font-size: var(--fs-case);
+  font-weight: var(--wt-display);
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--ls-display);
   color: var(--ink);
   margin-bottom: 6px;
 }
@@ -544,7 +574,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .case-body p {
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--ink-2);
   max-width: 62ch;
@@ -558,7 +588,8 @@ a { color: inherit; text-decoration: none; }
 .case-body .pull {
   font-family: var(--display);
   font-style: italic;
-  font-size: 22px;
+  font-size: var(--fs-pull);
+  font-weight: var(--wt-display);
   line-height: 1.4;
   color: var(--ink);
   padding-left: 16px;
@@ -604,7 +635,8 @@ a { color: inherit; text-decoration: none; }
 
 .log-role {
   font-family: var(--display);
-  font-size: 22px;
+  font-size: var(--fs-log-role);
+  font-weight: var(--wt-display);
   line-height: 1.25;
   color: var(--ink);
   letter-spacing: -0.005em;
@@ -666,8 +698,8 @@ a { color: inherit; text-decoration: none; }
 
 .principle h3 {
   font-family: var(--display);
-  font-size: clamp(24px, 2.4vw, 30px);
-  font-weight: 400;
+  font-size: var(--fs-principle);
+  font-weight: var(--wt-display);
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -678,7 +710,7 @@ a { color: inherit; text-decoration: none; }
 .principle h3 em { font-style: italic; }
 
 .principle p {
-  font-size: 16px;
+  font-size: var(--fs-principle-body);
   line-height: 1.7;
   color: var(--ink-2);
   max-width: 58ch;
@@ -692,7 +724,8 @@ a { color: inherit; text-decoration: none; }
 
 .practice-lede {
   font-family: var(--display);
-  font-size: clamp(22px, 2.4vw, 28px);
+  font-size: var(--fs-practice-lede);
+  font-weight: var(--wt-display);
   line-height: 1.4;
   color: var(--ink-2);
   max-width: 65ch;
@@ -718,7 +751,8 @@ a { color: inherit; text-decoration: none; }
 
 .practice-name {
   font-family: var(--display);
-  font-size: 26px;
+  font-size: var(--fs-practice-name);
+  font-weight: var(--wt-display);
   color: var(--ink);
   letter-spacing: -0.01em;
 }
@@ -734,7 +768,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .practice-desc {
-  font-size: 15px;
+  font-size: var(--fs-practice-desc);
   line-height: 1.65;
   color: var(--ink-2);
   max-width: 60ch;
@@ -862,6 +896,14 @@ a { color: inherit; text-decoration: none; }
   color: var(--accent);
   border: 1px solid var(--accent);
   padding: 4px 8px;
+  line-height: 1.5;
+}
+
+.vital .credentials li:has(a) { transition: background 0.25s ease, color 0.25s ease; }
+
+.vital .credentials li:has(a):hover {
+  background: var(--accent);
+  color: var(--paper);
 }
 
 .vital .education {
@@ -889,9 +931,10 @@ a { color: inherit; text-decoration: none; }
 
 .contact-headline {
   font-family: var(--display);
-  font-size: clamp(52px, 8vw, 132px);
+  font-size: var(--fs-contact);
+  font-weight: var(--wt-hero);
   line-height: 0.95;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--ls-hero);
   color: var(--ink);
 }
 
@@ -981,6 +1024,91 @@ a { color: inherit; text-decoration: none; }
 
 .colophon a:hover { border-color: var(--accent); }
 
+
+/* ---------- floating controls (screen only) ---------- */
+
+.controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.controls > * { pointer-events: auto; }
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: color-mix(in oklch, var(--paper) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.theme-switch > span {
+  color: var(--muted);
+  padding-right: 6px;
+  margin-right: 2px;
+  border-right: 1px solid var(--hairline);
+}
+
+.theme-switch button {
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-switch button:hover { color: var(--accent); background: var(--accent-soft); }
+.theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.theme-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.export-btn:hover { background: var(--accent); border-color: var(--accent); }
+.export-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.export-btn .arrow { transition: transform 0.25s ease; }
+.export-btn:hover .arrow { transform: translateY(2px); }
+
+@media (max-width: 700px) {
+  .controls { flex-direction: column; align-items: stretch; gap: 8px; padding: 0 10px; bottom: 10px; }
+  .theme-switch { justify-content: center; font-size: 9px; }
+  .theme-switch > span { display: none; }
+  .export-btn { justify-content: center; padding: 9px 12px; font-size: 10px; }
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -990,4 +1118,122 @@ a { color: inherit; text-decoration: none; }
     scroll-behavior: auto !important;
   }
   [data-reveal] { opacity: 1; transform: none; }
+}
+
+
+/* ---------- print / PDF export ---------- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  /* `html:root` (0,1,1) outranks a theme's `[data-theme="x"]` (0,1,0)
+     whatever the load order, so retuning the scale here is enough —
+     no per-rule overrides, no !important. */
+  html:root {
+    --fs-hero:          40pt;
+    --fs-contact:       26pt;
+    --fs-section:       22pt;
+    --fs-case:          14pt;
+    --fs-lede:          13pt;
+    --fs-curr-lede:     11.5pt;
+    --fs-practice-lede: 11pt;
+    --fs-principle:     11.5pt;
+    --fs-role-now:      13pt;
+    --fs-log-role:      10.5pt;
+    --fs-practice-name: 11.5pt;
+    --fs-ko:            15pt;
+    --fs-pull:          10.5pt;
+    --fs-body:          9.5pt;
+    --fs-principle-body: 9.5pt;
+    --fs-practice-desc: 9.5pt;
+  }
+
+  html { scroll-behavior: auto; }
+
+  body {
+    background: var(--paper);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    overflow: visible;
+    max-width: 100%;
+    /* without this the browser drops every background and tint — the
+       accent rules, the dark contact button, the sunken panels */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* screen-only furniture, the controls included so they never appear
+     in the exported PDF */
+  body .masthead,
+  body .mast-nav,
+  body .controls,
+  body .paper-grain { display: none !important; }
+
+  /* [data-reveal] sits at opacity:0 until scrolled into view — without
+     this override everything below the fold prints as blank space */
+  body [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* the page margin does the gutters now */
+  body .section,
+  body .contact,
+  body .colophon { padding-left: 0; padding-right: 0; max-width: none; }
+
+  body .section { padding-top: 20px; padding-bottom: 20px; }
+  body .opening { padding-top: 0; padding-bottom: 22px; }
+  body .contact { padding-top: 26px; padding-bottom: 20px; }
+  body .colophon { padding-top: 12px; padding-bottom: 0; background: none; }
+
+  /* the narrow-viewport rules would otherwise collapse these to one
+     column — an A4 text block is ~700px, so the real layout still fits */
+  body .section-head { grid-template-columns: 110px 1fr auto; gap: 18px; margin-bottom: 24px; }
+  body .section-trail { justify-self: end; text-align: right; }
+  body .currently-grid { grid-template-columns: 150px minmax(0, 1fr); gap: 26px; }
+  body .curr-meta { font-size: 7.5pt; overflow-wrap: anywhere; }
+  body .case { grid-template-columns: 150px minmax(0, 1fr); gap: 22px; padding: 20px 0; }
+  body .case-meta { font-size: 7.5pt; line-height: 1.65; }
+  body .case-meta .idx { width: 100%; display: inline-block; font-size: 7pt; }
+  /* the rail is 150px here, not 200px — a 70px label column left the
+     values ~48px and they spilled across the body copy */
+  body .case-meta .row { grid-template-columns: 54px minmax(0, 1fr); gap: 2px 8px; }
+  body .case-meta .row dd { overflow-wrap: anywhere; }
+  body .principles-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 30px; }
+  body .curr-outcomes { grid-template-columns: repeat(2, 1fr); }
+  body .log-row { grid-template-columns: 84px minmax(0, 1fr) 145px; gap: 14px; padding: 11px 0; }
+  body .log-org { text-align: right; }
+  body .opening-grid { grid-template-columns: minmax(0, 1fr) 224px; gap: 24px; }
+  body .facts { border-left: 1px solid var(--hairline); border-top: 0; padding-left: 20px; padding-top: 0; font-size: 8pt; }
+  body .facts dl { grid-template-columns: 60px minmax(0, 1fr); gap: 6px 12px; }
+
+  body .opening-name { margin-bottom: 10px; }
+  body .opening-role { font-size: 8pt; padding-bottom: 18px; margin-bottom: 22px; }
+  body .opening-folio { padding-bottom: 14px; margin-bottom: 24px; }
+  body .practice-lede { margin-bottom: 22px; }
+
+  /* keep coherent blocks off page seams */
+  body .case,
+  body .principle,
+  body .practice-row,
+  body .log-row,
+  body .vital,
+  body .facts,
+  body .curr-outcomes li,
+  body .case-body .pull,
+  body .contact-inner { break-inside: avoid; }
+
+  body .section-head,
+  body .case-title,
+  body .principle h3,
+  body .practice-name,
+  body .vital h4,
+  body .facts h4 { break-after: avoid; }
+
+  /* hovers and motion have no meaning on paper */
+  body .log-row:hover { background: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

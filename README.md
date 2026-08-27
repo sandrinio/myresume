@@ -9,6 +9,11 @@ Deployed via Coolify → Caddy → Let's Encrypt. Push to `main` re-deploys.
 
 - `index.html` — single-page resume.
 - `styles.css`, `script.js` — hand-written, no framework.
+- `themes.css` — three alternate palettes/type pairings (Graphite, Bone, Slate)
+  applied via `data-theme` on `<html>`; visitor picks one from the switcher and
+  it persists in `localStorage`. No attribute = the original cream monograph.
+- Print stylesheet lives at the end of `styles.css`; the Export PDF button just
+  calls `window.print()`.
 - `Profile.pdf` — downloadable CV.
 - SEO companions: `sitemap.xml`, `robots.txt`, `llms.txt`, `site.webmanifest`.
 - Image sources: `og.svg` (1200×630 social card), `favicon-source.svg`.

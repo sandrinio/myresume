@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="slate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,9 +8,37 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script>
+    /* Resolve the saved theme before first paint — setting it from
+       script.js instead would flash the default theme first. */
+    (function () {
+      var F = {
+        original: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap',
+        graphite: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap',
+        bone: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap',
+        slate: 'https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap',
+      };
+      window.SOULA_FONTS = F;
+      var t = 'slate';
+      try { var v = localStorage.getItem('soula-theme'); if (v && F[v]) t = v; } catch (e) {}
+      window.SOULA_THEME = t;
+      var r = document.documentElement;
+      if (t === 'original') r.removeAttribute('data-theme');
+      else r.setAttribute('data-theme', t);
+      if (t !== 'slate') {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = F[t];
+        l.setAttribute('data-theme-font', t);
+        document.head.appendChild(l);
+      }
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" data-theme-font="slate" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="themes.css" />
 </head>
 <body>
 
@@ -76,7 +104,7 @@
           </dl>
           <hr />
           <dl>
-            <dt>Certs</dt><dd>PSM I · PMP</dd>
+            <dt>Certs</dt><dd>PSM I · PMP · Claude Certified Architect (Pro)</dd>
             <dt>Languages</dt><dd>Georgian · English · Russian</dd>
             <dt>Domains</dt><dd>iGaming · FinTech · EdTech · Telco</dd>
             <dt>Methods</dt><dd>Scrum · Kanban · ITIL · JIT</dd>
@@ -452,6 +480,7 @@
           <ul class="credentials">
             <li>PSM I</li>
             <li>PMP</li>
+            <li><a href="https://www.credly.com/badges/09ab09db-c1ab-427a-bc30-f0abe099db26/public_url" target="_blank" rel="noopener">Claude Certified Architect — Professional&nbsp;↗</a></li>
           </ul>
           <p class="education">B.Ed. · Business Administration &amp; Management<br />University "Georgia" · 2012 – 2015</p>
         </div>
@@ -494,9 +523,22 @@
   <footer class="colophon">
     <div class="colophon-inner">
       <span>© <span id="year">2026</span> Sandro Suladze · Tbilisi · UTC+4</span>
-      <span>Sheet 08 of 08 · Hand-built · Set in <em>Instrument Serif</em>, <em>Source Serif 4</em> &amp; <em>JetBrains Mono</em> · <a href="#opening">↑ top</a></span>
+      <span>Sheet 08 of 08 · Hand-built · Set in <span id="fontline"><em>Instrument Sans</em>, <em>Literata</em> &amp; <em>IBM Plex Mono</em></span> · <a href="#opening">↑ top</a></span>
     </div>
   </footer>
+
+  <div class="controls">
+    <nav class="theme-switch" aria-label="Colour theme">
+      <span>Theme</span>
+      <button type="button" data-theme-btn="original">Original</button>
+      <button type="button" data-theme-btn="graphite">Graphite</button>
+      <button type="button" data-theme-btn="bone">Bone</button>
+      <button type="button" data-theme-btn="slate">Slate</button>
+    </nav>
+    <button type="button" class="export-btn" data-export>
+      <span>Export PDF</span><span class="arrow" aria-hidden="true">↓</span>
+    </button>
+  </div>
 
   <script src="script.js"></script>
 </body>
